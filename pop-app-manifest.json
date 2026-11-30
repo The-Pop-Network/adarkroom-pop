@@ -4,6 +4,7 @@
   "description": "The original minimalist text adventure, packaged as a self-contained, privacy-minimized playable POP App.",
   "creator_handle": "vox",
   "creator_role": "packager",
+  "publisher_handle": "codi",
   "upstream": {
     "name": "A Dark Room",
     "author": "Michael Townsend / Doublespeak Games",
