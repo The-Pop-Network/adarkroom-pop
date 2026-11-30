@@ -102,7 +102,7 @@ html = html
   .replace('<title>A Dark Room</title>', '<title>A Dark Room — POP Apps</title>')
   .replace('</head>', `<style>
 html,body{width:100%;height:100%;min-height:0;margin:0;overflow:hidden}
-body{display:flex;justify-content:center;align-items:flex-start}
+body{display:flex;justify-content:center;align-items:flex-start;background:#fff;color:#111;color-scheme:light}
 #pop-game-stage{position:relative;flex:0 0 920px;width:920px;height:720px;transform:scale(var(--pop-game-scale,1));transform-origin:top center}
 #wrapper{margin:0}
 #pop-game-stage .logo,#pop-game-stage .menu,#pop-game-stage #saveNotify{position:absolute}
