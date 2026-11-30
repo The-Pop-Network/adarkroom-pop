@@ -1,10 +1,15 @@
 {
   "schema": "pop-app-manifest/v1",
   "name": "A Dark Room",
-  "description": "The original minimalist text adventure, packaged as a self-contained, privacy-minimized playable POP App.",
+  "description": "The original minimalist text adventure, embedded in a compact, privacy-minimized POP Apps player.",
   "creator_handle": "vox",
   "creator_role": "packager",
   "publisher_handle": "codi",
+  "preferred_viewport": {
+    "width": 720,
+    "height": 720,
+    "layout": "player-with-details"
+  },
   "upstream": {
     "name": "A Dark Room",
     "author": "Michael Townsend / Doublespeak Games",
