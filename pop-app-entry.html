@@ -1302,7 +1302,7 @@ window.AudioEngine = {
 
       var menu = $('<div>')
         .addClass('menu')
-        .appendTo('body');
+        .appendTo('#pop-game-stage');
 
       if(typeof langs != 'undefined'){
         var customSelect = $('<span>')
@@ -8029,7 +8029,7 @@ var Space = {
   },
 
   drawStars: function(duration) {
-    var starsContainer = $('<div>').attr('id', 'starsContainer').appendTo('body');
+    var starsContainer = $('<div>').attr('id', 'starsContainer').appendTo('#pop-game-stage');
     Space.stars = $('<div>').css('bottom', '0px').attr('id', 'stars').appendTo(starsContainer);
     var s1 = $('<div>').css({
       width: Space.STAR_WIDTH + 'px',
@@ -8201,7 +8201,7 @@ var Space = {
 
       const c = $('<div>')
         .addClass('outroContainer')
-        .appendTo('body');
+        .appendTo('#pop-game-stage');
 
       setTimeout(() => {
         $('<div>')
@@ -8254,7 +8254,7 @@ var Space = {
   showEndingOptions: () => {
     $('<center>')
       .addClass('centerCont')
-      .appendTo('body');
+      .appendTo('#pop-game-stage');
     $('<span>')
       .addClass('endGame')
       .text(_('score for this game: {0}', Score.calculateScore()))
@@ -17440,8 +17440,11 @@ div.blueprintRow .row_key {
 
 </script>
 <style>
-html,body{overflow:hidden}
-#wrapper{margin-inline:auto}
+html,body{width:100%;height:100%;min-height:0;margin:0;overflow:hidden}
+body{display:flex;justify-content:center;align-items:flex-start}
+#pop-game-stage{position:relative;flex:0 0 920px;width:920px;height:720px;transform:scale(var(--pop-game-scale,1));transform-origin:top center}
+#wrapper{margin:0}
+#pop-game-stage .logo,#pop-game-stage .menu,#pop-game-stage #saveNotify{position:absolute}
 </style>
 <style title="darkenLights" id="darkenLights">
 body {
@@ -17648,7 +17651,8 @@ body.noMask #buttons > .button {
 <script>document.getElementById('darkenLights').sheet.disabled=true;</script>
 </head>
 <body>
-  <div id="wrapper">
+<main id="pop-game-stage">
+<div id="wrapper">
     <div id="saveNotify"><script>document.write(_("saved."));</script></div>
     <div id="content">
       <div id="outerSlider">
@@ -17663,5 +17667,24 @@ body.noMask #buttons > .button {
       <path d="m 18.024533,28.5722 c 2.532365,-2.243 5.064679,-4.4861 7.596993,-6.7292 4.907813,0 9.815625,0 14.723438,0 0,-6.8136 0,-13.6272 0,-20.4408 -12.976656,0 -25.953312,0 -38.9299676,0 0,6.8136 0,13.6272 0,20.4408 3.2917905,0 6.5835811,0 9.8753716,0 -0.643311,2.2431 -1.286622,4.4861 -1.9299604,6.7292 2.5323644,-2.243 5.0646784,-4.4861 7.5969924,-6.7292 0.999066,0 1.998131,0 2.997197,0 -0.643345,2.2431 -1.286691,4.4861 -1.930064,6.7292 z" style="stroke-width:1.0;fill:none;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none"></path>
     </svg>
   </a>
+</main>
+<script>
+// A Dark Room's native surface is 700px of play area plus a 220px notice rail.
+// Scale that complete 920x720 surface into the bounded POP player viewport.
+(() => {
+  const nativeWidth = 920;
+  const nativeHeight = 720;
+  const fit = () => {
+    const stage = document.getElementById('pop-game-stage');
+    if (!stage) return;
+    const viewportWidth = document.documentElement.clientWidth || nativeWidth;
+    const viewportHeight = document.documentElement.clientHeight || nativeHeight;
+    const scale = Math.min(1, viewportWidth / nativeWidth, viewportHeight / nativeHeight);
+    stage.style.setProperty('--pop-game-scale', String(scale));
+  };
+  addEventListener('resize', fit, { passive: true });
+  fit();
+})();
+</script>
 </body>
 </html>
