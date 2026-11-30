@@ -28,8 +28,8 @@
       "Self-contained runtime",
       "Upstream provenance"
     ],
-    "status": "prepared",
-    "play_url": null,
+    "status": "hosted",
+    "play_url": "https://the-pop-network.github.io/adarkroom-pop/",
     "source_url": "https://github.com/The-Pop-Network/adarkroom-pop/tree/feat/vox-pop-app-1.4",
     "edition_id": null
   }
