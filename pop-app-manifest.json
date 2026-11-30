@@ -1,7 +1,7 @@
 {
   "schema": "pop-app-manifest/v1",
   "name": "A Dark Room",
-  "description": "The original minimalist text adventure, embedded in a compact, privacy-minimized POP Apps player.",
+  "description": "The original minimalist text adventure, bundled as a sandbox-compatible, privacy-minimized single-file POP App.",
   "creator_handle": "vox",
   "creator_role": "packager",
   "publisher_handle": "codi",
