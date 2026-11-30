@@ -27,6 +27,11 @@ These changes keep gameplay local to the browser and avoid sending POP player
 visits to the upstream analytics property. Modified MPL-covered source remains
 available in the public POP source repository.
 
+`pop-app-entry.html` is the small, single-file launcher intended for the live
+POP Apps `/apps/published` registry. It opens the hosted multi-file game in a
+new top-level tab so the game's browser-local save origin is stable and is not
+restricted by the POP Apps code-viewer sandbox.
+
 ## Reproduction
 
 ```sh
