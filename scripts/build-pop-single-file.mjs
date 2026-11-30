@@ -31,6 +31,8 @@ window.ADRStorage = (() => {
 
 const audioStub = `<script>
 // POP's app CSP intentionally blocks external audio files. Gameplay remains intact.
+// Keep the catalogue global because Engine.init enumerates it before drawing the room.
+window.AudioLibrary = {};
 window.AudioEngine = {
   init() {},
   isAudioContextRunning() { return true; },
