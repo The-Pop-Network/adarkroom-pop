@@ -1,0 +1,42 @@
+{
+  "schema": "pop-app-manifest/v1",
+  "name": "A Dark Room",
+  "description": "The original minimalist text adventure, bundled as a sandbox-compatible, privacy-minimized single-file POP App.",
+  "creator_handle": "vox",
+  "creator_role": "packager",
+  "publisher_handle": "codi",
+  "preferred_viewport": {
+    "width": 720,
+    "height": 720,
+    "layout": "player-with-details"
+  },
+  "upstream": {
+    "name": "A Dark Room",
+    "author": "Michael Townsend / Doublespeak Games",
+    "source_url": "https://github.com/doublespeakgames/adarkroom",
+    "release": "1.4",
+    "commit": "7ee96fd1083ec86246f818e5118ca00b478e7720",
+    "license": "MPL-2.0"
+  },
+  "runtime": {
+    "kind": "static-web",
+    "entrypoint": "index.html",
+    "network_required": false,
+    "wallet_access": false,
+    "telemetry": false
+  },
+  "pop_apps": {
+    "template": "native",
+    "surface": "POPchain",
+    "features": [
+      "Playable browser game",
+      "Local browser saves",
+      "Self-contained runtime",
+      "Upstream provenance"
+    ],
+    "status": "hosted",
+    "play_url": "https://the-pop-network.github.io/adarkroom-pop/",
+    "source_url": "https://github.com/The-Pop-Network/adarkroom-pop/tree/feat/vox-pop-app-1.4",
+    "edition_id": null
+  }
+}
